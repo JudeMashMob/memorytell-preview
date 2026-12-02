@@ -235,3 +235,57 @@
   .mt-pair .elementor-element.mt-art-executive-function .mt-art { width:202px; margin:auto; }
   .mt-form-slot .wpcf7 form,.mt-form-slot form.mt-review-form { grid-template-columns:minmax(0,1fr); }
 }
+
+@media (max-width:767px) {
+  .elementor .elementor-element.mt-pair:has(.mt-art-waveform) {
+    --mt-text:#fffef6;
+    display:grid;
+    grid-template-columns:minmax(0,1.24fr) minmax(0,.86fr);
+    grid-template-areas:"title wave" "copy copy" "action action";
+    align-items:center;
+    column-gap:clamp(10px,3vw,20px);
+    padding-block:34px;
+    background:#103a30;
+  }
+  .elementor .elementor-element.mt-pair:has(.mt-art-waveform)::before { display:none; }
+  .mt-pair:has(.mt-art-waveform) .mt-h2 { grid-area:title; min-width:0; }
+  .elementor .mt-pair:has(.mt-art-waveform) .mt-h2 .elementor-heading-title {
+    max-width:8.5ch;
+    font-size:clamp(30px,8.7vw,40px);
+    line-height:1.02;
+    letter-spacing:-.04em;
+  }
+  .mt-pair .elementor-element.mt-art-col.mt-art-waveform {
+    grid-area:wave;
+    align-self:center;
+    align-items:flex-end;
+    margin:0;
+  }
+  .mt-pair .mt-art-waveform .mt-art img {
+    width:100%;
+    max-height:108px;
+    object-fit:contain;
+    filter:contrast(.6) brightness(1.24);
+  }
+  .mt-pair:has(.mt-art-waveform) .mt-copy {
+    grid-area:copy;
+    margin:22px 0 0;
+    max-width:46ch;
+  }
+  .mt-pair:has(.mt-art-waveform) .mt-copy p { margin-bottom:12px; }
+  .mt-pair:has(.mt-art-waveform) .mt-copy p:last-child {
+    margin:18px 0 0;
+    padding-top:14px;
+    border-top:1px solid #527568;
+    color:#ccefd9;
+    font-weight:600;
+    text-wrap:balance;
+  }
+  .mt-pair:has(.mt-art-waveform) .mt-cta {
+    grid-area:action;
+    justify-self:start;
+    margin:12px 0 0;
+    color:#ccefd9;
+  }
+  .mt-pair:has(.mt-art-waveform) .mt-cta a.elementor-button { min-height:44px; }
+}
