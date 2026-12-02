@@ -31,3 +31,97 @@ document.addEventListener('submit',function(e){if(e.target.matches('.mt-review-f
     compact.addEventListener('change', sync);
     sync();
 })();
+
+(() => {
+    if (document.body.classList.contains('elementor-editor-active')) return;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const desktop = window.matchMedia('(min-width: 1025px)');
+
+    for (const video of document.querySelectorAll('.mt-hero-film[data-film-src]')) {
+        const frame = video.closest('.mt-hero-photo');
+        const hero = frame?.closest('.mt-hero');
+        const poster = frame?.querySelector('img');
+        if (!hero || !poster) continue;
+
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'mt-film-toggle';
+        hero.append(button);
+        let paused = reduced.matches || Boolean(navigator.connection?.saveData);
+        let visible = false;
+        let failed = false;
+        let nextFrame = 0;
+        let attempt = 0;
+
+        function label() {
+            button.textContent = video.paused ? 'Play film' : 'Pause film';
+        }
+        function position() {
+            nextFrame = 0;
+            const drift = Math.min(48, Math.max(0, -hero.getBoundingClientRect().top) * 0.12);
+            frame.style.setProperty('--mt-film-y', drift.toFixed(2) + 'px');
+        }
+        function scroll() {
+            if (!nextFrame) nextFrame = requestAnimationFrame(position);
+        }
+        function syncDrift() {
+            window.removeEventListener('scroll', scroll);
+            cancelAnimationFrame(nextFrame);
+            nextFrame = 0;
+            if (visible && !document.hidden && !video.paused && !reduced.matches && desktop.matches && video.hasAttribute('data-parallax')) {
+                position();
+                window.addEventListener('scroll', scroll, {passive:true});
+            } else {
+                frame.style.removeProperty('--mt-film-y');
+            }
+        }
+        function sync() {
+            const request = ++attempt;
+            if (paused || failed || !visible || document.hidden) {
+                video.pause();
+                syncDrift();
+                return;
+            }
+            if (!video.hasAttribute('src')) video.src = video.getAttribute('data-film-src');
+            video.muted = true;
+            video.play().catch(() => {
+                if (request !== attempt) return;
+                paused = true;
+                label();
+                syncDrift();
+            });
+        }
+        button.addEventListener('click', () => {
+            paused = !video.paused;
+            sync();
+        });
+        video.addEventListener('playing', () => {
+            video.hidden = false;
+            label();
+            syncDrift();
+        });
+        video.addEventListener('pause', () => { label(); syncDrift(); });
+        video.addEventListener('error', () => {
+            failed = true;
+            video.hidden = button.hidden = true;
+            sync();
+        });
+        reduced.addEventListener('change', () => {
+            paused = reduced.matches || Boolean(navigator.connection?.saveData);
+            if (reduced.matches) video.hidden = true;
+            sync();
+        });
+        desktop.addEventListener('change', syncDrift);
+        document.addEventListener('visibilitychange', sync);
+        function crop() {
+            video.style.objectPosition = getComputedStyle(poster).objectPosition;
+        }
+        new ResizeObserver(crop).observe(frame);
+        new IntersectionObserver(entries => {
+            visible = entries[0].isIntersecting;
+            sync();
+        }).observe(frame);
+        crop();
+        label();
+    }
+})();
