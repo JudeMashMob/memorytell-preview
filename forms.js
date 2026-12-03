@@ -125,3 +125,59 @@ document.addEventListener('submit',function(e){if(e.target.matches('.mt-review-f
         label();
     }
 })();
+
+/* The numbered artwork follows the actual ordered list in Elementor. */
+(() => {
+    if (document.body.classList.contains('elementor-editor-active')) return;
+    for (const list of document.querySelectorAll('.mt-domain-list ol')) {
+        const section = list.closest('.mt-pair');
+        const rows = [...list.children].filter(row => row.tagName === 'LI');
+        if (!section || !rows.length) continue;
+
+        const track = document.createElement('div');
+        track.className = 'mt-domain-track';
+        const figure = document.createElement('div');
+        figure.className = 'mt-domain-figure';
+        figure.setAttribute('aria-hidden', 'true');
+        const numeral = document.createElement('span');
+        const name = document.createElement('span');
+        numeral.className = 'mt-domain-digit';
+        name.className = 'mt-domain-name';
+        figure.append(numeral, name);
+        list.before(track);
+        track.append(figure, list);
+        section.classList.add('mt-domain-section');
+
+        let current = -1;
+        let pending = false;
+        function update() {
+            pending = false;
+            const rect = figure.getBoundingClientRect();
+            const line = window.matchMedia('(min-width: 768px)').matches
+                ? Math.min(window.innerHeight * 0.45, rect.top + rect.height * 0.65)
+                : rect.bottom + Math.min(70, window.innerHeight * 0.1);
+            let next = 0;
+            for (let i = 1; i < rows.length; i++) {
+                if (rows[i].getBoundingClientRect().top > line) break;
+                next = i;
+            }
+            if (next === current) return;
+            if (current >= 0) rows[current].removeAttribute('data-current');
+            current = next;
+            rows[next].setAttribute('data-current', '');
+            numeral.textContent = String(next + 1);
+            name.textContent = rows[next].textContent.trim();
+        }
+        function schedule() {
+            if (!pending) { pending = true; requestAnimationFrame(update); }
+        }
+        update();
+        new ResizeObserver(schedule).observe(track);
+        new IntersectionObserver(([entry]) => {
+            window.removeEventListener('scroll', schedule);
+            if (entry.isIntersecting) window.addEventListener('scroll', schedule, {passive:true});
+            schedule();
+        }).observe(track);
+        window.addEventListener('pageshow', schedule);
+    }
+})();
