@@ -369,3 +369,12 @@
 .elementor-kit-4{--e-global-typography-mtbody-font-family:"automate";--e-global-typography-mtbody-font-weight:400;--e-global-typography-mthead-font-family:"automate";--e-global-typography-mthead-font-weight:300;--e-global-typography-mttitle-font-family:"automate";--e-global-typography-mttitle-font-weight:300;--e-global-typography-text-font-family:"automate";--e-global-typography-text-font-weight:400;--e-global-typography-accent-font-family:"automate";--e-global-typography-accent-font-weight:400;--e-global-typography-primary-font-family:"automate";--e-global-typography-secondary-font-family:"automate"}
 .elementor-kit-4 h5,.elementor-kit-4 h5.elementor-heading-title{font-family:"automate","Helvetica Neue",Arial,sans-serif;font-weight:400}
 .elementor-kit-4 b,.elementor-kit-4 strong{font-weight:700}
+
+/* Shaped photos: plain rectangular images cut with vector SVG masks, so edges stay sharp at any size */
+.elementor img[src*="-overview-portrait.webp"],.elementor img[src*="/overview-portrait.webp"]{-webkit-mask:url(/masks/overview-portrait.svg) center/100% 100% no-repeat;mask:url(/masks/overview-portrait.svg) center/100% 100% no-repeat}
+.elementor img[src*="-approach-portrait.webp"],.elementor img[src*="/approach-portrait.webp"]{-webkit-mask:url(/masks/approach-portrait.svg) center/100% 100% no-repeat;mask:url(/masks/approach-portrait.svg) center/100% 100% no-repeat}
+.elementor img[src*="-at-home.webp"],.elementor img[src*="/at-home.webp"]{-webkit-mask:url(/masks/at-home.svg) center/100% 100% no-repeat;mask:url(/masks/at-home.svg) center/100% 100% no-repeat}
+.elementor img[src*="-consultation.webp"],.elementor img[src*="/consultation.webp"]{-webkit-mask:url(/masks/consultation.svg) center/100% 100% no-repeat;mask:url(/masks/consultation.svg) center/100% 100% no-repeat}
+.elementor img[src*="-voices.webp"],.elementor img[src*="/voices.webp"]{-webkit-mask:url(/masks/voices.svg) center/100% 100% no-repeat;mask:url(/masks/voices.svg) center/100% 100% no-repeat}
+.elementor img[src*="-couple.webp"],.elementor img[src*="/couple.webp"]{-webkit-mask:url(/masks/couple.svg) center/100% 100% no-repeat;mask:url(/masks/couple.svg) center/100% 100% no-repeat}
+.elementor img[src*="-couple-full.webp"],.elementor img[src*="/couple-full.webp"]{-webkit-mask:url(/masks/couple-full.svg) center/100% 100% no-repeat;mask:url(/masks/couple-full.svg) center/100% 100% no-repeat}
