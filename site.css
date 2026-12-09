@@ -364,3 +364,8 @@
   .mt-domain-track { display:block; }
   .elementor .mt-domain-track li { min-height:0; }
 }
+
+/* Brand font: Adobe Fonts "Automate" (per Pete, 8 Dec). H1/H2 light, body and H5 regular, bold for emphasis. */
+.elementor-kit-4{--e-global-typography-mtbody-font-family:"automate";--e-global-typography-mtbody-font-weight:400;--e-global-typography-mthead-font-family:"automate";--e-global-typography-mthead-font-weight:300;--e-global-typography-mttitle-font-family:"automate";--e-global-typography-mttitle-font-weight:300}
+.elementor-kit-4 h5,.elementor-kit-4 h5.elementor-heading-title{font-family:"automate","Helvetica Neue",Arial,sans-serif;font-weight:400}
+.elementor-kit-4 b,.elementor-kit-4 strong{font-weight:700}
