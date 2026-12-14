@@ -195,6 +195,7 @@ document.addEventListener('submit',function(e){if(e.target.matches('.mt-review-f
             const edge = (!wide.matches && hero?.querySelector('.mt-hero-photo')) || hero;
             const bottom = edge ? edge.getBoundingClientRect().bottom : 0;
             header.classList.toggle('is-stuck', bottom <= header.offsetHeight);
+            root.style.setProperty('--mt-header-h', header.offsetHeight + 'px');
         };
         window.addEventListener('scroll', stick, {passive:true});
         window.addEventListener('resize', stick);

@@ -367,3 +367,7 @@
 .mt-wave-loop .mt2-action { position:absolute; right:0; bottom:-6px; font-family:var(--e-global-typography-mtbody-font-family,'automate'),Arial,sans-serif; transition:background-color .25s var(--mt-ease), color .25s var(--mt-ease), border-color .25s var(--mt-ease); }
 .mt-wave-loop .mt2-action:hover { background:var(--mt-deep); color:var(--mt-mint); border-color:transparent; }
 @media (max-width:767px) { .mt-wave-loop .mt2-action { min-height:26px; padding:3px 10px; font-size:11px; bottom:-4px; } }
+
+/* The sticky numbered-domains figure sits below the sticky header, not under it. */
+.mt-domain-figure { top:max(12vh, calc(var(--mt-header-h, 0px) + 16px)); }
+@media (max-width:767px) { .mt-domain-figure { top:var(--mt-header-h, 0px); } }
