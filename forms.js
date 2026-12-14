@@ -1,35 +1,28 @@
 document.addEventListener('submit',function(e){if(e.target.matches('.mt-review-form')){e.preventDefault();e.target.querySelector('[role=status]').textContent='Review form tested. No message was sent.';}});
+/* Mobile menu: a full-screen panel that fades in and out. */
 (() => {
-    const compact = window.matchMedia('(max-width: 1024px)');
-    const menus = document.querySelectorAll('.mt-mobile-nav');
-    const sync = () => {
-        for (const button of document.querySelectorAll('.mt-form-slot input[type="submit"], .mt-form-slot .mt-review-form button[type="submit"]')) {
-            const input = button.tagName === 'INPUT';
-            const label = input ? button.value : button.textContent;
-            if (label !== 'Submit' && !button.dataset.mtDefaultSubmit) continue;
-            if (!button.dataset.mtDefaultSubmit) button.dataset.mtDefaultSubmit = label;
-            const next = compact.matches ? 'Send enquiry' : button.dataset.mtDefaultSubmit;
-            if (input) button.value = next;
-            else button.textContent = next;
-        }
-        for (const menu of menus) menu.open = false;
-    };
-    for (const menu of menus) {
+    for (const menu of document.querySelectorAll('.mt-mobile-nav')) {
+        const summary = menu.querySelector('summary');
+        menu.open = true;
+        summary.setAttribute('aria-expanded', 'false');
+        const setOpen = open => {
+            menu.classList.toggle('is-open', open);
+            summary.setAttribute('aria-expanded', String(open));
+        };
+        summary.addEventListener('click', event => {
+            event.preventDefault();
+            setOpen(!menu.classList.contains('is-open'));
+        });
         menu.addEventListener('keydown', event => {
-            if (event.key === 'Escape' && menu.open) {
-                menu.open = false;
-                menu.querySelector('summary').focus();
+            if (event.key === 'Escape' && menu.classList.contains('is-open')) {
+                setOpen(false);
+                summary.focus();
             }
         });
         menu.addEventListener('click', event => {
-            if (event.target.closest('a')) menu.open = false;
-        });
-        document.addEventListener('click', event => {
-            if (menu.open && !menu.contains(event.target)) menu.open = false;
+            if (event.target.closest('nav a')) setOpen(false);
         });
     }
-    compact.addEventListener('change', sync);
-    sync();
 })();
 
 (() => {
@@ -179,5 +172,132 @@ document.addEventListener('submit',function(e){if(e.target.matches('.mt-review-f
             schedule();
         }).observe(track);
         window.addEventListener('pageshow', schedule);
+    }
+})();
+
+/* Build notes from Pete, 14 Dec 2026: sticky header, text reveals, floaty
+   images and the footer that sits underneath the page. */
+(() => {
+    if (document.body.classList.contains('elementor-editor-active')) return;
+    const root = document.documentElement;
+    root.classList.add('mt-js');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const wide = window.matchMedia('(min-width: 768px)');
+
+    /* Sticky header. It moves out of the masthead so it can stay on screen. */
+    const header = document.querySelector('.mt-header-slot');
+    const hero = document.querySelector('.mt-hero');
+    if (header) {
+        document.body.prepend(header);
+        header.classList.add('is-fixed');
+        const stick = () => {
+            // On phones the dark text block follows the photo, so the bar turns solid after the photo.
+            const edge = (!wide.matches && hero?.querySelector('.mt-hero-photo')) || hero;
+            const bottom = edge ? edge.getBoundingClientRect().bottom : 0;
+            header.classList.toggle('is-stuck', bottom <= header.offsetHeight);
+        };
+        window.addEventListener('scroll', stick, {passive:true});
+        window.addEventListener('resize', stick);
+        stick();
+    }
+
+    /* Text fades up as it comes into view. */
+    const textSelector = '.mt-h1, .mt-h2, .mt-intro, .mt-hero-note, .mt-copy, .mt-footnote, .mt-caption, .mt-cta, .mt-contact-heading, .mt-contact-intro, .mt-single-copy > .elementor-widget, .mt-evidence-column > .elementor-widget';
+    const texts = [...document.querySelectorAll(textSelector)].filter(el => !el.closest('.mt-responsive'));
+    const reveal = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            entry.target.classList.add('is-in');
+            reveal.unobserve(entry.target);
+        }
+    }, {rootMargin:'0px 0px -8% 0px'});
+    for (const el of new Set(texts)) {
+        const siblings = [...el.parentElement.children].filter(child => texts.includes(child));
+        el.style.setProperty('--mt-delay', Math.min(siblings.indexOf(el), 4) * 0.08 + 's');
+        el.classList.add('mt-reveal');
+        reveal.observe(el);
+    }
+
+    /* Round images drift a little slower than the page. Where one picture holds
+       several circles, each circle becomes its own layer with its own speed. */
+    const movers = [];
+    const shaped = '.mt-art-col:not(.mt-art-waveform):not(.mt-art-pathway):not(.mt-art-comparison):not(.mt-art-executive-function):not(.mt-art-screen) .mt-art';
+    for (const art of document.querySelectorAll(shaped)) movers.push({el:art, rate:0.12});
+
+    async function layer(art) {
+        const img = art.querySelector('img');
+        const mask = img && getComputedStyle(img).maskImage || img && getComputedStyle(img).webkitMaskImage || '';
+        const url = mask.match(/url\("?([^")]+)"?\)/)?.[1];
+        if (!url) return;
+        const svg = new DOMParser().parseFromString(await (await fetch(url)).text(), 'image/svg+xml').documentElement;
+        const circles = [...svg.querySelectorAll('circle')];
+        if (circles.length < 2) return;
+        const box = svg.getAttribute('viewBox');
+        const holder = img.parentElement;
+        holder.classList.add('mt-layered');
+        const rates = [0.06, 0.18, 0.1, 0.22, 0.14];
+        circles.forEach((circle, i) => {
+            const one = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${box}" preserveAspectRatio="none">${circle.outerHTML}</svg>`;
+            const copy = img.cloneNode();
+            copy.alt = '';
+            copy.className = 'mt-layer';
+            const ref = `url("data:image/svg+xml,${encodeURIComponent(one)}")`;
+            copy.style.webkitMask = copy.style.mask = `${ref} center/100% 100% no-repeat`;
+            holder.append(copy);
+            movers.push({el:copy, rate:rates[i % rates.length], layer:true});
+        });
+        img.style.visibility = 'hidden';
+        const index = movers.findIndex(m => m.el === art);
+        if (index >= 0) movers.splice(index, 1);
+        schedule();
+    }
+    document.querySelectorAll('.mt-art-voices .mt-art').forEach(art => layer(art).catch(() => {}));
+
+    let pending = false;
+    function drift() {
+        pending = false;
+        const still = reduced.matches || !wide.matches;
+        const middle = window.innerHeight / 2;
+        for (const {el, rate, layer} of movers) {
+            if (still) { el.style.removeProperty(layer ? 'transform' : '--mt-y'); continue; }
+            const rect = (layer ? el.parentElement : el).getBoundingClientRect();
+            if (rect.bottom < -200 || rect.top > window.innerHeight + 200) continue;
+            const shift = (-(rect.top + rect.height / 2 - middle) * rate).toFixed(1) + 'px';
+            if (layer) el.style.transform = `translate3d(0, ${shift}, 0)`;
+            else el.style.setProperty('--mt-y', shift);
+        }
+    }
+    function schedule() {
+        if (!pending) { pending = true; requestAnimationFrame(drift); }
+    }
+    window.addEventListener('scroll', schedule, {passive:true});
+    window.addEventListener('resize', schedule);
+    schedule();
+
+    /* Contact form and footer sit underneath the page and are revealed as it lifts away.
+       Only when they fit on screen; otherwise they scroll normally. */
+    const footer = document.querySelector('.mt-footer-slot');
+    if (footer) {
+        function fit() {
+            root.classList.remove('mt-footer-reveal');
+            document.body.style.removeProperty('padding-bottom');
+            const height = footer.offsetHeight;
+            if (wide.matches && height < window.innerHeight - 40) {
+                root.classList.add('mt-footer-reveal');
+                document.body.style.paddingBottom = height + 'px';
+            }
+        }
+        new ResizeObserver(fit).observe(footer);
+        window.addEventListener('resize', fit);
+        fit();
+        // The contact link scrolls to the bottom, where the form is revealed.
+        document.addEventListener('click', event => {
+            const link = event.target.closest('a[href$="#contact"]');
+            if (!link || !root.classList.contains('mt-footer-reveal')) return;
+            event.preventDefault();
+            window.scrollTo({top:document.documentElement.scrollHeight, behavior:reduced.matches ? 'auto' : 'smooth'});
+            history.replaceState(null, '', '#contact');
+        });
+        if (location.hash === '#contact') window.addEventListener('load', () => window.scrollTo(0, document.documentElement.scrollHeight));
     }
 })();
