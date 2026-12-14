@@ -182,7 +182,7 @@
       control.hidden = false;
       if (inView && !paused && !document.hidden) svg.classList.add('mt2-active');
       svg.classList.toggle('mt2-paused', paused || !inView || document.hidden);
-      control.textContent = paused ? 'Play animation' : 'Pause animation';
+      control.textContent = (paused ? 'Play' : 'Pause') + (matchMedia('(min-width: 768px)').matches ? ' animation' : ''); control.setAttribute('aria-label', paused ? 'Play animation' : 'Pause animation');
     };
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; refresh(); }, { threshold: .25 }).observe(component);
