@@ -222,7 +222,7 @@ document.addEventListener('submit',function(e){if(e.target.matches('.mt-review-f
        several circles, each circle becomes its own layer with its own speed. */
     const movers = [];
     const shaped = '.mt-art-col:not(.mt-art-waveform):not(.mt-art-pathway):not(.mt-art-comparison):not(.mt-art-executive-function):not(.mt-art-screen) .mt-art';
-    for (const art of document.querySelectorAll(shaped)) movers.push({el:art, rate:0.12});
+    for (const art of document.querySelectorAll(shaped)) movers.push({el:art, rate:0.08});
 
     async function layer(art) {
         const img = art.querySelector('img');
@@ -235,7 +235,7 @@ document.addEventListener('submit',function(e){if(e.target.matches('.mt-review-f
         const box = svg.getAttribute('viewBox');
         const holder = img.parentElement;
         holder.classList.add('mt-layered');
-        const rates = [0.06, 0.18, 0.1, 0.22, 0.14];
+        const rates = [0.04, 0.12, 0.07, 0.15, 0.1];
         circles.forEach((circle, i) => {
             const one = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${box}" preserveAspectRatio="none">${circle.outerHTML}</svg>`;
             const copy = img.cloneNode();

@@ -207,10 +207,6 @@
 
 /* Round body images: placed over the centre line, and moved by the parallax script. */
 .mt-art-col .mt-art { --mt-x:0px; transform:translate3d(var(--mt-x), var(--mt-y,0px), 0); will-change:transform; }
-@media (min-width:768px) {
-  .mt-left .mt-art-col:is(.mt-art-overview-portrait,.mt-art-approach-portrait,.mt-art-at-home,.mt-art-chuck-feeney,.mt-art-couple) .mt-art { --mt-x:-9%; }
-  .mt-right .mt-art-col:is(.mt-art-voices,.mt-art-consultation,.mt-art-corrina-grimes) .mt-art { --mt-x:7%; }
-}
 .mt-art .mt-layered { position:relative; }
 .mt-art .mt-layer { position:absolute; inset:0; width:100%; height:100%; will-change:transform; }
 
@@ -241,8 +237,7 @@
 .mt-form-slot :is(button,input[type=submit]):focus-visible { outline:2px solid var(--mt-mint); outline-offset:3px; }
 
 /* Contact form and footer sit underneath; the mint page lifts away to reveal them. */
-.mt-footer-reveal .mt-footer-slot { position:fixed; left:0; right:0; bottom:0; z-index:0; }
-.mt-footer-reveal [data-elementor-type=wp-page] > .elementor-element:not(.mt-footer-slot) { position:relative; z-index:1; }
+.mt-footer-reveal .mt-footer-slot { position:fixed; left:0; right:0; bottom:0; z-index:-1; }
 .mt-footer-reveal [data-elementor-type=wp-page] > .elementor-element:nth-last-child(2) { box-shadow:0 24px 48px rgba(8,38,31,.35); }
 
 /* Footer: LinkedIn as an icon only. */
@@ -313,4 +308,29 @@
   .mt-menu { gap:2px; }
   .mt-menu a { padding:4px 9px; }
   .mt-nav-bar .elementor-widget.mt-brand { width:160px; }
+}
+
+/* Round images placed as in Pete's Figma (Visual Design page, 1440px artboards).
+   Sections butt together, images sit across the centre line and between rows.
+   Each section has its height and its image's left, top and width as variables. */
+[data-elementor-type=wp-page] { overflow-x:clip; }
+@media (min-width:1025px) {
+  :is(.mt-pair.elementor-element-17d614b4, .mt-pair.elementor-element-97722e8d, .mt-pair.elementor-element-2667ceb2, .mt-pair.elementor-element-ad8bc442, .mt-pair.elementor-element-eea5d8ff, .mt-pair.elementor-element-d9792713, .mt-pair.elementor-element-cd6c66c5, .mt-pair.elementor-element-8bd20635, .mt-pair.elementor-element-8278aaed, .mt-pair.elementor-element-279218aa, .mt-pair.elementor-element-e28b4928) { min-height:var(--h); align-items:flex-start; }
+  :is(.mt-pair.elementor-element-17d614b4, .mt-pair.elementor-element-97722e8d, .mt-pair.elementor-element-2667ceb2, .mt-pair.elementor-element-ad8bc442, .mt-pair.elementor-element-eea5d8ff, .mt-pair.elementor-element-d9792713, .mt-pair.elementor-element-cd6c66c5, .mt-pair.elementor-element-8bd20635, .mt-pair.elementor-element-8278aaed, .mt-pair.elementor-element-279218aa, .mt-pair.elementor-element-e28b4928) > .mt-copy-col { align-items:flex-start; }
+  :is(.mt-pair.elementor-element-17d614b4, .mt-pair.elementor-element-97722e8d, .mt-pair.elementor-element-2667ceb2, .mt-pair.elementor-element-ad8bc442, .mt-pair.elementor-element-eea5d8ff, .mt-pair.elementor-element-d9792713, .mt-pair.elementor-element-cd6c66c5, .mt-pair.elementor-element-8bd20635, .mt-pair.elementor-element-8278aaed, .mt-pair.elementor-element-279218aa, .mt-pair.elementor-element-e28b4928).mt-right > .mt-copy-col { margin-left:50%; }
+  :is(.mt-pair.elementor-element-17d614b4, .mt-pair.elementor-element-97722e8d, .mt-pair.elementor-element-2667ceb2, .mt-pair.elementor-element-ad8bc442, .mt-pair.elementor-element-eea5d8ff, .mt-pair.elementor-element-d9792713, .mt-pair.elementor-element-cd6c66c5, .mt-pair.elementor-element-8bd20635, .mt-pair.elementor-element-8278aaed, .mt-pair.elementor-element-279218aa, .mt-pair.elementor-element-e28b4928) .mt-column-inner { padding:4.17vw 28px 3vw; }
+  :is(.mt-pair.elementor-element-17d614b4, .mt-pair.elementor-element-97722e8d, .mt-pair.elementor-element-2667ceb2, .mt-pair.elementor-element-ad8bc442, .mt-pair.elementor-element-eea5d8ff, .mt-pair.elementor-element-d9792713, .mt-pair.elementor-element-cd6c66c5, .mt-pair.elementor-element-8bd20635, .mt-pair.elementor-element-8278aaed, .mt-pair.elementor-element-279218aa, .mt-pair.elementor-element-e28b4928) > .elementor-element.mt-art-col { position:absolute; left:var(--al); top:var(--at); width:var(--aw); padding:0; z-index:2; overflow:visible; display:block; }
+  :is(.mt-pair.elementor-element-17d614b4, .mt-pair.elementor-element-97722e8d, .mt-pair.elementor-element-2667ceb2, .mt-pair.elementor-element-ad8bc442, .mt-pair.elementor-element-eea5d8ff, .mt-pair.elementor-element-d9792713, .mt-pair.elementor-element-cd6c66c5, .mt-pair.elementor-element-8bd20635, .mt-pair.elementor-element-8278aaed, .mt-pair.elementor-element-279218aa, .mt-pair.elementor-element-e28b4928) > .mt-art-col .mt-art { width:100% !important; max-width:none; }
+  :is(.mt-pair.elementor-element-17d614b4, .mt-pair.elementor-element-97722e8d, .mt-pair.elementor-element-2667ceb2, .mt-pair.elementor-element-ad8bc442, .mt-pair.elementor-element-eea5d8ff, .mt-pair.elementor-element-d9792713, .mt-pair.elementor-element-cd6c66c5, .mt-pair.elementor-element-8bd20635, .mt-pair.elementor-element-8278aaed, .mt-pair.elementor-element-279218aa, .mt-pair.elementor-element-e28b4928) > .mt-art-col .mt-art img { width:100%; }
+  .mt-pair.elementor-element-17d614b4 { --h:43.82vw; --al:60.69vw; --at:5.83vw; --aw:28.40vw; }
+  .mt-pair.elementor-element-97722e8d { --h:31.32vw; --al:0.00vw; --at:-6.94vw; --aw:52.99vw; }
+  .mt-pair.elementor-element-2667ceb2 { --h:39.58vw; --al:52.99vw; --at:2.78vw; --aw:43.75vw; }
+  .mt-pair.elementor-element-ad8bc442 { --h:38.61vw; --al:45.90vw; --at:6.46vw; --aw:56.94vw; }
+  .mt-pair.elementor-element-eea5d8ff { --h:31.46vw; --al:0.00vw; --at:0.97vw; --aw:49.93vw; }
+  .mt-pair.elementor-element-d9792713 { --h:23.96vw; --al:47.08vw; --at:1.94vw; --aw:20.90vw; }
+  .mt-pair.elementor-element-cd6c66c5 { --h:30.49vw; --al:26.74vw; --at:0.00vw; --aw:26.74vw; }
+  .mt-pair.elementor-element-8bd20635 { --h:28.40vw; --al:43.47vw; --at:-1.53vw; --aw:28.33vw; }
+  .mt-pair.elementor-element-8278aaed { --h:37.64vw; --al:46.25vw; --at:4.03vw; --aw:43.40vw; }
+  .mt-pair.elementor-element-279218aa { --h:43.61vw; --al:8.54vw; --at:2.43vw; --aw:43.61vw; }
+  .mt-pair.elementor-element-e28b4928 { --h:31.53vw; }
 }
