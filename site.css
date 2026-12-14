@@ -244,7 +244,7 @@
 .mt-footer .mt-social a, .mt-footer .mt-social .elementor-button { background:none !important; padding:0; text-decoration:none; color:var(--mt-mint); }
 .mt-footer .mt-social .elementor-button-text { font-size:0; }
 .mt-footer .mt-social .elementor-button-text::before { width:24px; height:24px; margin:0; }
-.mt-footer .mt-legal p:first-child:not(:only-child) { font-weight:700; }
+.mt-footer .mt-footer-logo + .mt-legal p:first-child:not(:only-child) { font-weight:700; }
 
 @media (prefers-reduced-motion:reduce) {
   .mt-js .mt-reveal { opacity:1; transform:none; transition:none; }
@@ -347,3 +347,17 @@
 @media (max-width:767px) { .mt-quote { padding:56px 24px 32px; } .mt-quote::before { display:none; } }
 .elementor-widget-text-editor:is(.mt-quote-text,.mt-quote-credit) { color:var(--e-global-color-mtink,#14362f); }
 .mt-quote .mt-quote-text p { font-family:var(--e-global-typography-mthead-font-family,'automate'),'Helvetica Neue',Arial,sans-serif; }
+
+/* Privacy and cookies page. */
+.mt-prose-wrap { background:var(--mt-mint); color:var(--e-global-color-mtink,#14362f); padding:clamp(130px,12vw,180px) 24px clamp(64px,7vw,110px); display:flex; justify-content:center; }
+.elementor-widget-text-editor.mt-prose { width:min(100%,680px); color:var(--e-global-color-mtink,#14362f); font:400 17px/1.55 var(--e-global-typography-mtbody-font-family,'automate'),'Helvetica Neue',Arial,sans-serif; }
+.mt-prose h1 { margin:0 0 8px; font:300 clamp(40px,4.4vw,62px)/1.05 var(--e-global-typography-mthead-font-family,'automate'),'Helvetica Neue',Arial,sans-serif; letter-spacing:-.03em; }
+.mt-prose h2 { margin:2em 0 .5em; font:300 clamp(26px,2.3vw,34px)/1.15 var(--e-global-typography-mthead-font-family,'automate'),'Helvetica Neue',Arial,sans-serif; letter-spacing:-.02em; scroll-margin-top:110px; }
+.mt-prose p { margin:0 0 .9em; }
+.mt-prose .mt-updated { font-size:13px; margin-bottom:2em; }
+.mt-prose a { color:inherit; text-underline-offset:.18em; }
+/* Footer legal links and the note under the form. */
+.mt-footer .mt-legal-links a { color:inherit; text-decoration:none; }
+.mt-footer .mt-legal-links a:hover { text-decoration:underline; }
+.mt-form-slot .mt-form-note { grid-column:1 / -1; text-align:center; font-size:12px; opacity:.85; color:var(--mt-mint); }
+.mt-form-slot .mt-form-note a { color:inherit; }
