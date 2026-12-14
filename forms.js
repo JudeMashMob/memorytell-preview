@@ -202,7 +202,7 @@ document.addEventListener('submit',function(e){if(e.target.matches('.mt-review-f
     }
 
     /* Text fades up as it comes into view. */
-    const textSelector = '.mt-h1, .mt-h2, .mt-intro, .mt-hero-note, .mt-copy, .mt-footnote, .mt-caption, .mt-cta, .mt-contact-heading, .mt-contact-intro, .mt-single-copy > .elementor-widget, .mt-evidence-column > .elementor-widget';
+    const textSelector = '.mt-quote-text, .mt-quote-credit, .mt-h1, .mt-h2, .mt-intro, .mt-hero-note, .mt-copy, .mt-footnote, .mt-caption, .mt-cta, .mt-contact-heading, .mt-contact-intro, .mt-single-copy > .elementor-widget, .mt-evidence-column > .elementor-widget';
     const texts = [...document.querySelectorAll(textSelector)].filter(el => !el.closest('.mt-responsive'));
     const reveal = new IntersectionObserver(entries => {
         for (const entry of entries) {

@@ -334,3 +334,16 @@
   .mt-pair.elementor-element-279218aa { --h:43.61vw; --al:8.54vw; --at:2.43vw; --aw:43.61vw; }
   .mt-pair.elementor-element-e28b4928 { --h:31.53vw; }
 }
+
+/* Overview: endorsement quote (Pete's Figma). The centre line runs down into it. */
+.mt-quote { position:relative; display:flex; flex-direction:column; align-items:center; gap:18px; padding:clamp(56px,5.5vw,88px) 24px clamp(40px,4vw,64px); background:var(--mt-mint); color:var(--e-global-color-mtink,#14362f); text-align:center; }
+.mt-quote::before { content:""; position:absolute; top:0; left:50%; width:2px; margin-left:-1px; height:clamp(36px,3.6vw,56px); background:rgba(20,54,47,.68); }
+.mt-quote blockquote { margin:0; }
+.mt-quote-text p { margin:0 auto; max-width:16em; font:300 clamp(30px,3.1vw,48px)/1.16 var(--e-global-typography-mthead-font-family,'automate'),'Helvetica Neue',Arial,sans-serif; letter-spacing:-.02em; text-wrap:balance; }
+.mt-quote-credit { font:400 12px/1.5 var(--e-global-typography-mtbody-font-family,'automate'),Arial,sans-serif; }
+.mt-quote-credit p { margin:0; }
+.mt-quote-credit p:first-child { font-size:13px; margin-bottom:4px; }
+.mt-quote + .mt-partners { padding-top:clamp(28px,3vw,48px); }
+@media (max-width:767px) { .mt-quote { padding:56px 24px 32px; } .mt-quote::before { display:none; } }
+.elementor-widget-text-editor:is(.mt-quote-text,.mt-quote-credit) { color:var(--e-global-color-mtink,#14362f); }
+.mt-quote .mt-quote-text p { font-family:var(--e-global-typography-mthead-font-family,'automate'),'Helvetica Neue',Arial,sans-serif; }
