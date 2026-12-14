@@ -256,13 +256,14 @@ document.addEventListener('submit',function(e){if(e.target.matches('.mt-review-f
     let pending = false;
     function drift() {
         pending = false;
-        const still = reduced.matches || !wide.matches;
+        const still = reduced.matches;
+        const scale = wide.matches ? 1 : 0.6; // gentler on phones
         const middle = window.innerHeight / 2;
         for (const {el, rate, layer} of movers) {
             if (still) { el.style.removeProperty(layer ? 'transform' : '--mt-y'); continue; }
             const rect = (layer ? el.parentElement : el).getBoundingClientRect();
             if (rect.bottom < -200 || rect.top > window.innerHeight + 200) continue;
-            const shift = (-(rect.top + rect.height / 2 - middle) * rate).toFixed(1) + 'px';
+            const shift = (-(rect.top + rect.height / 2 - middle) * rate * scale).toFixed(1) + 'px';
             if (layer) el.style.transform = `translate3d(0, ${shift}, 0)`;
             else el.style.setProperty('--mt-y', shift);
         }
