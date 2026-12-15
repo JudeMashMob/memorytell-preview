@@ -371,3 +371,6 @@
 /* The sticky numbered-domains figure sits below the sticky header, not under it. */
 .mt-domain-figure { top:max(12vh, calc(var(--mt-header-h, 0px) + 16px)); }
 @media (max-width:767px) { .mt-domain-figure { top:var(--mt-header-h, 0px); } }
+
+/* Homepage hero intro: even line lengths, so no single word is left on the last line. */
+.mt-hero-overview .mt-intro p { text-wrap:balance; }
