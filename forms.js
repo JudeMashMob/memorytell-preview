@@ -223,7 +223,12 @@ document.addEventListener('submit',function(e){if(e.target.matches('.mt-review-f
        several circles, each circle becomes its own layer with its own speed. */
     const movers = [];
     const shaped = '.mt-art-col:not(.mt-art-waveform):not(.mt-art-pathway):not(.mt-art-comparison):not(.mt-art-executive-function):not(.mt-art-screen) .mt-art';
-    for (const art of document.querySelectorAll(shaped)) movers.push({el:art, rate:0.08});
+    // Neighbouring pictures move at different speeds, which gives the pages some depth.
+    const pace = {'mt-art-approach-portrait':0.04, 'mt-art-consultation':0.13, 'mt-art-at-home':0.07, 'mt-art-couple':0.1};
+    for (const art of document.querySelectorAll(shaped)) {
+        const name = Object.keys(pace).find(key => art.closest('.' + key));
+        movers.push({el:art, rate:pace[name] ?? 0.08});
+    }
 
     async function layer(art) {
         const img = art.querySelector('img');
@@ -236,23 +241,24 @@ document.addEventListener('submit',function(e){if(e.target.matches('.mt-review-f
         const box = svg.getAttribute('viewBox');
         const holder = img.parentElement;
         holder.classList.add('mt-layered');
-        const rates = [0.04, 0.12, 0.07, 0.15, 0.1];
-        circles.forEach((circle, i) => {
+        // Circles later in the mask file sit on top. Each one sets its own speed, and its own photo if it needs one.
+        circles.forEach(circle => {
             const one = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${box}" preserveAspectRatio="none">${circle.outerHTML}</svg>`;
             const copy = img.cloneNode();
             copy.alt = '';
+            if (circle.dataset.src) { copy.removeAttribute('srcset'); copy.src = circle.dataset.src; }
             copy.className = 'mt-layer';
             const ref = `url("data:image/svg+xml,${encodeURIComponent(one)}")`;
             copy.style.webkitMask = copy.style.mask = `${ref} center/100% 100% no-repeat`;
             holder.append(copy);
-            movers.push({el:copy, rate:rates[i % rates.length], layer:true});
+            movers.push({el:copy, rate:Number(circle.dataset.rate) || 0.08, layer:true});
         });
-        img.style.visibility = 'hidden';
+        img.style.opacity = '0'; // still there for screen readers
         const index = movers.findIndex(m => m.el === art);
         if (index >= 0) movers.splice(index, 1);
         schedule();
     }
-    document.querySelectorAll('.mt-art-voices .mt-art').forEach(art => layer(art).catch(() => {}));
+    document.querySelectorAll(':is(.mt-art-voices,.mt-art-chuck-feeney,.mt-art-corrina-grimes) .mt-art').forEach(art => layer(art).catch(() => {}));
 
     let pending = false;
     function drift() {

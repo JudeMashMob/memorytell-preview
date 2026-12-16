@@ -162,6 +162,8 @@
 .elementor img[src*="-voices.webp"],.elementor img[src*="/voices.webp"]{-webkit-mask:url(/masks/voices.svg) center/100% 100% no-repeat;mask:url(/masks/voices.svg) center/100% 100% no-repeat}
 .elementor img[src*="-couple.webp"],.elementor img[src*="/couple.webp"]{-webkit-mask:url(/masks/couple.svg) center/100% 100% no-repeat;mask:url(/masks/couple.svg) center/100% 100% no-repeat}
 .elementor img[src*="-couple-full.webp"],.elementor img[src*="/couple-full.webp"]{-webkit-mask:url(/masks/couple-full.svg) center/100% 100% no-repeat;mask:url(/masks/couple-full.svg) center/100% 100% no-repeat}
+.elementor img[src*="-chuck-feeney.webp"],.elementor img[src*="/chuck-feeney.webp"]{-webkit-mask:url(/masks/chuck-feeney.svg) center/100% 100% no-repeat;mask:url(/masks/chuck-feeney.svg) center/100% 100% no-repeat}
+.elementor img[src*="-corrina-grimes.webp"],.elementor img[src*="/corrina-grimes.webp"]{-webkit-mask:url(/masks/corrina-grimes.svg) center/100% 100% no-repeat;mask:url(/masks/corrina-grimes.svg) center/100% 100% no-repeat}
 
 /* ==========================================================================
    Build notes from Pete, 14 Dec 2026
@@ -238,7 +240,6 @@
 
 /* Contact form and footer sit underneath; the mint page lifts away to reveal them. */
 .mt-footer-reveal .mt-footer-slot { position:fixed; left:0; right:0; bottom:0; z-index:-1; }
-.mt-footer-reveal [data-elementor-type=wp-page] > .elementor-element:nth-last-child(2) { box-shadow:0 24px 48px rgba(8,38,31,.35); }
 
 /* Footer: LinkedIn as an icon only. */
 .mt-footer .mt-social a, .mt-footer .mt-social .elementor-button { background:none !important; padding:0; text-decoration:none; color:var(--mt-mint); }
